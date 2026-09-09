@@ -1,7 +1,0 @@
-file 'D:/Projects/Ovio/demo_video_assets/clip1.mp4'
-file 'D:/Projects/Ovio/demo_video_assets/clip2.mp4'
-file 'D:/Projects/Ovio/demo_video_assets/clip3.mp4'
-file 'D:/Projects/Ovio/demo_video_assets/clip4.mp4'
-file 'D:/Projects/Ovio/demo_video_assets/clip5.mp4'
-file 'D:/Projects/Ovio/demo_video_assets/clip6.mp4'
-file 'D:/Projects/Ovio/demo_video_assets/clip7.mp4'

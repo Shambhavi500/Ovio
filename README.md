@@ -45,12 +45,9 @@ OVIO ingests the assets, analyzes keyframes multimodally, retrieves live platfor
 
 ## Video Demonstration
 
-A full 3-minute video walkthrough of OVIO demonstrating multi-agent planning, Parallel media research, and DaVinci Resolve execution is available on YouTube and included directly in the repository:
+A full 3-minute video walkthrough of OVIO demonstrating multi-agent planning, Parallel media research, and DaVinci Resolve execution is available on YouTube:
 
 - **YouTube Video Demonstration**: [https://youtu.be/B8040l4kvBw](https://youtu.be/B8040l4kvBw)
-- **Master Video File**: [`demo_video/ovio_demo_video_with_subs.mp4`](demo_video/ovio_demo_video_with_subs.mp4)
-- **Embedded Subtitles**: [`demo_video/ovio_demo_subtitles.srt`](demo_video/ovio_demo_subtitles.srt)
-- **Autonomous Generator**: [`demo_video/generate_demo_video.py`](demo_video/generate_demo_video.py)
 
 ### Demo Video Chapters
 1. **0:00 - 0:25**: Introduction and The Post-Production Problem
@@ -223,12 +220,6 @@ Ovio/
 │   ├── ovio_worker.py             # In-process script executed in Resolve
 │   ├── resolve_worker.py          # Standalone background daemon
 │   └── install_worker_script.py   # Auto-installer to Resolve Utility folders
-│
-├── demo_video/                    # Hackathon 3-Minute Demo Video
-│   ├── README.md                  # Trailer overview and re-render guide
-│   ├── ovio_demo_video_with_subs.mp4 # Subtitled blockbuster demo trailer
-│   ├── ovio_demo_subtitles.srt    # Spoken narration subtitle file
-│   └── generate_demo_video.py     # Autonomous rendering pipeline script
 │
 ├── docs/                          # Architecture Specifications and Audits
 │   ├── ARCHITECTURE.md            # Multi-agent architecture and Edit DSL
