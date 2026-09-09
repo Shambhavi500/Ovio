@@ -1,0 +1,124 @@
+{
+  "timestamp": "2026-09-09 07:43:14 UTC",
+  "summary": {
+    "verdict": "BLOCKED_WITH_FAILURES",
+    "recommended_action": "Resolve failures: Project Manager Access, Media Pool Access, Timeline Access & Creation, Audio Subsystem Status, Render Engine Status",
+    "edition": "Free",
+    "resolve_running": true,
+    "worker_online": true
+  },
+  "points": {
+    "1": {
+      "point": 1,
+      "name": "Operating System & Architecture",
+      "os": "Windows",
+      "release": "11",
+      "version": "10.0.26200",
+      "architecture": "AMD64",
+      "python_version": "3.14.0",
+      "python_executable": "C:\\Projects\\Ovio\\backend\\venv\\Scripts\\python.exe",
+      "status": "PASS"
+    },
+    "2": {
+      "point": 2,
+      "name": "DaVinci Resolve Installation Path",
+      "path": "C:\\Program Files\\Blackmagic Design\\DaVinci Resolve\\Resolve.exe",
+      "exists": true,
+      "status": "PASS"
+    },
+    "3": {
+      "point": 3,
+      "name": "DaVinci Resolve Version & Edition",
+      "version": "20.0.0.27",
+      "product_name": "DaVinci Resolve",
+      "edition": "Free",
+      "is_studio": false,
+      "notes": "External IPC is disabled by design in DaVinci Resolve Free edition. OVIO Worker required.",
+      "status": "PASS"
+    },
+    "4": {
+      "point": 4,
+      "name": "DaVinci Resolve Process Status",
+      "running": true,
+      "pids": [
+        29468
+      ],
+      "status": "PASS",
+      "message": "Resolve is running (PID: 29468)"
+    },
+    "5": {
+      "point": 5,
+      "name": "OVIO Local Worker Status",
+      "running": true,
+      "port": 7799,
+      "status": "WARN",
+      "message": "Worker responded with HTTP 503: {\"status\": \"error\", \"message\": \"DaVinciResolveScript module not found. Ensure DaVinci Resolve scripting modules are installed.\"}"
+    },
+    "6": {
+      "point": 6,
+      "name": "Scripting API Modules",
+      "modules_dir": "C:\\ProgramData\\Blackmagic Design\\DaVinci Resolve\\Support\\Developer\\Scripting\\Modules",
+      "davinci_resolve_script_py": true,
+      "fusionscript_dll": true,
+      "status": "PASS"
+    },
+    "7": {
+      "point": 7,
+      "name": "Python Environment & ABI Compatibility",
+      "current_python": "3.14.0",
+      "direct_ipc_compatible": false,
+      "worker_ipc_compatible": true,
+      "recommendation": "DaVinci Resolve Free edition restricts external IPC. Use the OVIO Worker architecture (port 7799) which decouples Python runtimes and works seamlessly with all Python versions.",
+      "status": "PASS"
+    },
+    "8": {
+      "point": 8,
+      "name": "Project Manager Access",
+      "accessible": false,
+      "status": "FAIL"
+    },
+    "9": {
+      "point": 9,
+      "name": "Active Project Status",
+      "project_open": false,
+      "project_name": null,
+      "status": "WARN",
+      "message": "No active project currently open."
+    },
+    "10": {
+      "point": 10,
+      "name": "Media Pool Access",
+      "accessible": false,
+      "status": "FAIL"
+    },
+    "11": {
+      "point": 11,
+      "name": "Timeline Access & Creation",
+      "accessible": false,
+      "clip_operations": false,
+      "status": "FAIL"
+    },
+    "12": {
+      "point": 12,
+      "name": "Audio Subsystem Status",
+      "accessible": false,
+      "status": "FAIL"
+    },
+    "13": {
+      "point": 13,
+      "name": "Render Engine Status",
+      "accessible": false,
+      "status": "FAIL"
+    },
+    "14": {
+      "point": 14,
+      "name": "End-to-End Latency & Verdict",
+      "round_trip_ms": null,
+      "verdict": "BLOCKED_WITH_FAILURES",
+      "recommended_action": "Resolve failures: Project Manager Access, Media Pool Access, Timeline Access & Creation, Audio Subsystem Status, Render Engine Status",
+      "failures_count": 5,
+      "warnings_count": 2,
+      "status": "FAIL"
+    }
+  }
+}

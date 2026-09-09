@@ -1,0 +1,14 @@
+{
+  "connected": false,
+  "version": null,
+  "process_running": true,
+  "worker_running": false,
+  "project_management": false,
+  "media_import": false,
+  "timeline_creation": false,
+  "clip_operations": false,
+  "subtitle_operations": false,
+  "audio_operations": false,
+  "render": false,
+  "error": "DaVinci Resolve is running, but external scripting IPC is restricted (Free edition). In DaVinci Resolve, run 'Workspace > Scripts > Utility > ovio_worker' to connect via OVIO Worker."
+}
