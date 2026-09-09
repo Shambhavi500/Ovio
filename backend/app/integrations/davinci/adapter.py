@@ -1,5 +1,5 @@
 """
-DaVinci Resolve Adapter — central entry point for all Resolve operations.
+DaVinci Resolve Adapter - central entry point for all Resolve operations.
 All operations return a structured OperationResult.
 """
 import time

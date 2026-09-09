@@ -16,7 +16,7 @@ def resolve_capabilities(force_refresh: bool = False) -> ResolveCapabilities:
     1. Checks local Resolve Worker (http://127.0.0.1:7799) first.
     2. Falls back to direct in-process API if worker is not running.
     3. Caches result with a short TTL to prevent UI freezes.
-    Never hardcodes capability values — each is tested.
+    Never hardcodes capability values - each is tested.
     """
     global _CACHED_CAPS, _CACHE_TIME
 

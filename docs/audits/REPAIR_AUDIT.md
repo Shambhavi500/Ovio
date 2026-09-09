@@ -12,7 +12,7 @@
 Upon initial inspection, the application exhibited multiple cascading failures:
 1. **Frontend Connection Refused**: `http://localhost:3000` failed to connect with `ERR_CONNECTION_REFUSED`.
 2. **Dashboard Freezing**: The UI dashboard hung indefinitely displaying `"Checking Resolve..."` and `"Loading projects..."`.
-3. **Severe Scripting Timeout**: External calls to `bmd.scriptapp("Resolve")` blocked for 5–7 seconds per request because DaVinci Resolve Free edition was running without internal worker bridge active.
+3. **Severe Scripting Timeout**: External calls to `bmd.scriptapp("Resolve")` blocked for 5-7 seconds per request because DaVinci Resolve Free edition was running without internal worker bridge active.
 4. **No Multimodal Photo Support**: Ingestion assumed all inputs were video files; passing photos resulted in ffmpeg probe failures.
 5. **Incomplete Project Management**: Projects could not be deleted or renamed from the frontend.
 6. **Frontend TypeScript & Build Errors**: `npm run build` failed due to type narrowing issues on WebSocket messages in `src/app/workspace/[id]/page.tsx`.

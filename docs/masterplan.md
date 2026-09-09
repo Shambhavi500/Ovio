@@ -1,5 +1,5 @@
 ============================================================
-OVIO — MASTER AUTONOMOUS PRODUCTION BUILD PROMPT
+OVIO - MASTER AUTONOMOUS PRODUCTION BUILD PROMPT
 ============================================================
 
 PROJECT NAME:
@@ -115,7 +115,7 @@ Do not access unrelated user files.
 Do not inspect private personal files.
 
 ============================================================
-2. FIRST TASK — PROJECT AUDIT
+2. FIRST TASK - PROJECT AUDIT
 ============================================================
 
 Before implementing major functionality:
@@ -165,7 +165,7 @@ PROJECT_AUDIT.md
 Do not destroy existing useful work.
 
 ============================================================
-3. DESIGN SYSTEM — CRITICAL
+3. DESIGN SYSTEM - CRITICAL
 ============================================================
 
 There is an existing design file in:
@@ -219,7 +219,7 @@ The visual identity should communicate:
 - modern
 
 ============================================================
-4. UI ANIMATION — MOTION.DEV
+4. UI ANIMATION - MOTION.DEV
 ============================================================
 
 Use Motion.dev for UI animations and interactions.
@@ -285,7 +285,7 @@ Prefer transform/opacity-based animation where possible.
 Respect reduced-motion preferences.
 
 ============================================================
-5. ICON SYSTEM — LUCIDE
+5. ICON SYSTEM - LUCIDE
 ============================================================
 
 Use Lucide icons throughout the application.
@@ -505,7 +505,7 @@ Suggested architecture:
                        |
                     DIRECTOR
 
-AGENT 1 — DIRECTOR
+AGENT 1 - DIRECTOR
 
 Responsibilities:
 
@@ -516,7 +516,7 @@ Responsibilities:
 - handle failures
 - determine when workflow is complete
 
-AGENT 2 — MEDIA ANALYST
+AGENT 2 - MEDIA ANALYST
 
 Responsibilities:
 
@@ -528,7 +528,7 @@ Responsibilities:
 - extract metadata
 - score candidate segments
 
-AGENT 3 — EDIT PLANNER
+AGENT 3 - EDIT PLANNER
 
 Responsibilities:
 
@@ -537,7 +537,7 @@ Responsibilities:
 - respect user requirements
 - avoid unsupported Resolve operations
 
-AGENT 4 — RESEARCH AGENT
+AGENT 4 - RESEARCH AGENT
 
 Responsibilities:
 
@@ -545,7 +545,7 @@ Responsibilities:
 - retrieve useful publishing/editing context
 - return structured information to the planner
 
-AGENT 5 — PLAN VALIDATOR
+AGENT 5 - PLAN VALIDATOR
 
 Responsibilities:
 
@@ -555,7 +555,7 @@ Responsibilities:
 - validate Resolve capabilities
 - reject unsafe or impossible plans
 
-AGENT 6 — RESOLVE EXECUTOR
+AGENT 6 - RESOLVE EXECUTOR
 
 Responsibilities:
 
@@ -564,7 +564,7 @@ Responsibilities:
 - monitor operations
 - return structured results
 
-AGENT 7 — QA/CRITIC
+AGENT 7 - QA/CRITIC
 
 Responsibilities:
 
@@ -573,7 +573,7 @@ Responsibilities:
 - identify failures
 - recommend corrections
 
-AGENT 8 — CORRECTION AGENT
+AGENT 8 - CORRECTION AGENT
 
 Responsibilities:
 
@@ -676,7 +676,7 @@ Every operation must have:
 - logging
 
 ============================================================
-13. DAVINCI RESOLVE — CORE REQUIREMENT
+13. DAVINCI RESOLVE - CORE REQUIREMENT
 ============================================================
 
 DaVinci Resolve integration is a CORE feature.
@@ -1734,7 +1734,7 @@ FINAL_STATUS.md
 46. BUILD PRIORITY
 ============================================================
 
-P0 — MUST WORK
+P0 - MUST WORK
 
 1. Project architecture
 2. Gemini
@@ -1750,7 +1750,7 @@ P0 — MUST WORK
 12. Validation
 13. Correction loop
 
-P1 — DEMO QUALITY
+P1 - DEMO QUALITY
 
 14. Media intelligence
 15. Subtitles
@@ -1763,7 +1763,7 @@ P1 — DEMO QUALITY
 22. Lucide
 23. Parallel
 
-P2 — ADVANCED
+P2 - ADVANCED
 
 24. richer multi-agent reasoning
 25. advanced media analysis

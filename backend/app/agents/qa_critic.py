@@ -43,7 +43,7 @@ Rules:
 
 class QACriticAgent:
     """
-    Agent 7 — QA/Critic.
+    Agent 7: QA/Critic.
     Evaluates actual execution result against the user's requested outcome.
     """
 
@@ -111,7 +111,7 @@ Evaluate whether this edit meets the user's requirements. Return a QAResult JSON
         except Exception as e:
             if self.logger and entry_id:
                 self.logger.finish(entry_id, start_time, False, error_code="QA_FAILED")
-            # Conservative fallback — assume failed
+            # Conservative fallback - assume failed
             failed_ops = [r for r in execution_results if not r.success]
             return QAResult(
                 passed=False,

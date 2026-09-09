@@ -49,6 +49,10 @@ resolve_*.txt
 # Root-level test screenshots (keep logo/)
 /*.png
 
+# Local runner shims
+powershell.bat
+powershell.cmd
+
 # OS / IDE
 .DS_Store
 Thumbs.db

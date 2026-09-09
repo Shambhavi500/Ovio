@@ -30,7 +30,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="OVIO API",
-    description="Orchestration of Video Intelligence & Optimization — AI-powered DaVinci Resolve automation",
+    description="Orchestration of Video Intelligence & Optimization - AI-powered DaVinci Resolve automation",
     version="1.0.0",
     lifespan=lifespan,
 )

@@ -7,8 +7,8 @@ This document records all identified issues, root causes, reproduction steps, ap
 ### BUG-01: Severe Thread Blocking on DaVinci Resolve Free Edition
 
 - **Severity**: Critical (P0)
-- **Symptom**: Dashboard hung indefinitely on `"Checking Resolve..."` and `"Loading projects..."`. Every API request took 5–7 seconds.
-- **Root Cause**: On Windows, DaVinci Resolve Free edition blocks external socket IPC (`bmd.scriptapp('Resolve')`). The Blackmagic scripting library blocks the thread for 5–7 seconds before returning `None`.
+- **Symptom**: Dashboard hung indefinitely on `"Checking Resolve..."` and `"Loading projects..."`. Every API request took 5-7 seconds.
+- **Root Cause**: On Windows, DaVinci Resolve Free edition blocks external socket IPC (`bmd.scriptapp('Resolve')`). The Blackmagic scripting library blocks the thread for 5-7 seconds before returning `None`.
 - **Reproduction**: Call `bmd.scriptapp("Resolve")` while DaVinci Resolve Free edition is running.
 - **Fix**:
   1. Implemented fast process detection (`is_resolve_process_running()` via `tasklist`) in `backend/app/integrations/davinci/connection.py`.

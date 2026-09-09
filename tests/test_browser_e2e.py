@@ -137,7 +137,7 @@ class BrowserE2ETest:
 
 async def run_tests():
     print("=" * 60)
-    print("OVIO — BROWSER END-TO-END AUTOMATED TEST SUITE")
+    print("OVIO - BROWSER END-TO-END AUTOMATED TEST SUITE")
     print("=" * 60)
 
     test = BrowserE2ETest()

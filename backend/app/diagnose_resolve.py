@@ -1,5 +1,5 @@
 ﻿"""
-OVIO — DaVinci Resolve Diagnostic Tool
+OVIO - DaVinci Resolve Diagnostic Tool
 Checks and reports all 14 points of the DaVinci Resolve integration environment.
 Can be run via:
     python backend/app/diagnose_resolve.py
@@ -379,7 +379,7 @@ def run_diagnostics(save_json: bool = True) -> Dict[str, Any]:
 
 def print_report(report: Dict[str, Any]):
     print("=" * 72)
-    print("               OVIO — DAVINCI RESOLVE DIAGNOSTIC SUITE")
+    print("               OVIO - DAVINCI RESOLVE DIAGNOSTIC SUITE")
     print("=" * 72)
     print(f" Timestamp: {report['timestamp']}")
     print(f" Verdict:   {report['summary']['verdict']}")

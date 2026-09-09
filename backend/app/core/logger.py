@@ -67,7 +67,7 @@ class OperationLogger:
                 e["details"] = details or {}
                 e["retry_count"] = retry_count
                 return e
-        # Fallback — create new
+        # Fallback - create new
         return self.log(
             "unknown", "unknown",
             "success" if success else "failure",

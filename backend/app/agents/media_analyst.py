@@ -18,20 +18,20 @@ Given information about a media file (filename, duration, resolution, fps), prov
 2. shot_type: Camera framing (e.g., "close-up", "medium-shot", "wide-shot", "extreme-close-up", "over-the-shoulder")
 3. camera_motion: How the camera moves (e.g., "static", "pan", "tilt", "handheld", "tracking", "zoom")
 4. has_dialogue: Whether the clip likely contains spoken dialogue
-5. dialogue_transcript: If dialogue is present, what it likely says (based on filename/context clues only — you cannot actually hear the audio)
-6. important_moments: List of objects like {"time": float, "description": str, "score": float} — moments that would make good edit points
+5. dialogue_transcript: If dialogue is present, what it likely says (based on filename/context clues only - you cannot actually hear the audio)
+6. important_moments: List of objects like {"time": float, "description": str, "score": float} - moments that would make good edit points
 7. quality_score: Float 0.0-1.0 rating the clip's likely quality and usability
 8. notes: Any important observations for the editor
 
 Output must be valid JSON matching the MediaAnalysis schema.
 Base your analysis on filename, duration, resolution, and any other metadata provided.
-Do not fabricate specific transcript content — mark has_dialogue based on filename clues only.
+Do not fabricate specific transcript content - mark has_dialogue based on filename clues only.
 """
 
 
 class MediaAnalystAgent:
     """
-    Agent 2 — Media Analyst.
+    Agent 2: Media Analyst.
     Analyzes footage using available metadata and Gemini reasoning.
     """
 

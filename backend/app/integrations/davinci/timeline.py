@@ -1,4 +1,4 @@
-"""DaVinci Resolve — Timeline operations."""
+"""DaVinci Resolve - Timeline operations."""
 
 
 def create_timeline(resolve, name: str, **kwargs) -> dict:

@@ -49,13 +49,13 @@ Only use operations from this list. Do not invent new operations.
 7. Use actual media file paths provided in the available_media list.
 8. The goal field should be a concise description of what the edit achieves.
 9. validation_requirements should list measurable criteria (e.g., "duration <= 30s", "aspect_ratio = 9:16").
-10. Be conservative — only include operations that are clearly warranted by the request.
+10. Be conservative - only include operations that are clearly warranted by the request.
 """
 
 
 class EditPlannerAgent:
     """
-    Agent 3 — Edit Planner.
+    Agent 3: Edit Planner.
     Converts user intent into a structured, deterministic edit plan.
     """
 

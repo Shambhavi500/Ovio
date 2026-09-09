@@ -1,4 +1,4 @@
-"""DaVinci Resolve — Subtitle and text operations."""
+"""DaVinci Resolve - Subtitle and text operations."""
 
 
 def add_subtitles(resolve, style: str = "standard", font_size: int = 40,

@@ -1,4 +1,4 @@
-// OVIO TypeScript types — mirrors backend schemas
+// OVIO TypeScript types - mirrors backend schemas
 
 export type WorkflowStage =
   | "idle"

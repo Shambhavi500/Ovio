@@ -78,7 +78,7 @@ class OperationResult(BaseModel):
 class MediaFile(BaseModel):
     id: str
     filename: str
-    path: str  # Path is always validated against allowed roots — never raw user input
+    path: str  # Path is always validated against allowed roots - never raw user input
     duration: Optional[float] = None
     resolution: Optional[str] = None
     fps: Optional[float] = None

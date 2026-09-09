@@ -24,7 +24,7 @@ MAX_DURATION = 3600.0  # 1 hour max
 
 class PlanValidatorAgent:
     """
-    Agent 5 — Plan Validator.
+    Agent 5: Plan Validator.
     Validates the edit plan before execution.
     Rejects unsafe or impossible plans.
     """

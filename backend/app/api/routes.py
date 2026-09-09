@@ -1,11 +1,14 @@
 """
-OVIO API Routes — REST + WebSocket endpoints.
+OVIO API Routes: REST and WebSocket endpoints.
 """
+import os
 import asyncio
 import json
+from pathlib import Path
 from fastapi import APIRouter, HTTPException, WebSocket, WebSocketDisconnect, UploadFile, File
-from fastapi.responses import JSONResponse
-from typing import Optional, List
+from fastapi.responses import JSONResponse, FileResponse
+from pydantic import BaseModel, Field
+from typing import Optional, List, Dict, Any
 
 from app.core.schemas import (
     CreateProjectRequest, RenameProjectRequest, StartWorkflowRequest, AnalyzeMediaRequest,
@@ -13,19 +16,22 @@ from app.core.schemas import (
 )
 from app.integrations.davinci import capabilities as davinci_caps
 from app.integrations.davinci.connection import test_connection, reset_connection
+from app.integrations.parallel.client import parallel_client
+from app.agents.research_agent import ParallelResearchAgent
+from app.integrations.google_cloud.agent_builder import google_cloud_agent_builder
 from app.services import project_service, media_service, workflow_service
 
 router = APIRouter(prefix="/api")
 
 
-# ── Health ────────────────────────────────────────────────────────────────────
+# -- Health --------------------------------------------------------------------
 
 @router.get("/health")
 def health_check():
     return {"status": "ok", "service": "OVIO API"}
 
 
-# ── Projects ──────────────────────────────────────────────────────────────────
+# -- Projects ------------------------------------------------------------------
 
 @router.post("/projects")
 def create_project(req: CreateProjectRequest):
@@ -76,7 +82,7 @@ def delete_project(project_id: str):
         raise HTTPException(status_code=500, detail=str(e))
 
 
-# ── Media ─────────────────────────────────────────────────────────────────────
+# -- Media ---------------------------------------------------------------------
 
 @router.post("/projects/{project_id}/media/upload")
 async def upload_media(project_id: str, files: List[UploadFile] = File(...)):
@@ -96,7 +102,6 @@ async def upload_media(project_id: str, files: List[UploadFile] = File(...)):
         except Exception as e:
             raise HTTPException(status_code=400, detail=f"Failed to process '{file.filename}': {e}")
 
-    # Merge with existing media files
     existing_paths = {m.path: m for m in project.media_files}
     for m in uploaded_media:
         existing_paths[m.path] = m
@@ -114,7 +119,6 @@ async def upload_media(project_id: str, files: List[UploadFile] = File(...)):
 def get_media_file(path: str):
     """Serve a local media file or image thumbnail for preview."""
     try:
-        from fastapi.responses import FileResponse
         from app.core.security import validate_path
         safe_path = validate_path(path)
         return FileResponse(str(safe_path))
@@ -136,13 +140,58 @@ def analyze_media(req: AnalyzeMediaRequest):
         raise HTTPException(status_code=500, detail=str(e))
 
 
-# ── Workflow ──────────────────────────────────────────────────────────────────
+# -- Partner Integration: Parallel ---------------------------------------------
+
+class ParallelResearchRequest(BaseModel):
+    query: str = Field(description="Search topic, platform, or editorial question")
+    platform: Optional[str] = Field(None, description="Optional target platform identifier")
+
+
+@router.get("/parallel/status")
+def get_parallel_status():
+    """Return diagnostic status and readiness of the Parallel partner integration."""
+    return parallel_client.get_status()
+
+
+@router.post("/parallel/research")
+def execute_parallel_research(req: ParallelResearchRequest):
+    """Execute grounded media research via Parallel Search API or verified standards."""
+    try:
+        agent = ParallelResearchAgent()
+        result = agent.research(req.query)
+        return {"success": True, "data": result}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+# -- Google Cloud Integration --------------------------------------------------
+
+class CloudBackupRequest(BaseModel):
+    file_path: str = Field(description="Local path of media or render file to backup")
+
+
+@router.get("/gcp/status")
+def get_gcp_status():
+    """Return status of Google Cloud Agent Platform, Vertex AI, and Cloud Storage."""
+    return google_cloud_agent_builder.get_status()
+
+
+@router.post("/gcp/backup")
+def execute_cloud_backup(req: CloudBackupRequest):
+    """Demonstrate or execute cloud asset backup to Google Cloud Storage."""
+    try:
+        result = google_cloud_agent_builder.backup_render(req.file_path)
+        return {"success": True, "backup": result}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+# -- Workflow ------------------------------------------------------------------
 
 @router.post("/workflow/start")
 async def start_workflow(req: StartWorkflowRequest):
     """Start a workflow. Returns workflow_id immediately; use WebSocket for streaming updates."""
     try:
-        # Verify project exists
         try:
             project_service.get_project(req.project_id)
         except FileNotFoundError:
@@ -151,7 +200,6 @@ async def start_workflow(req: StartWorkflowRequest):
         import uuid
         workflow_id = str(uuid.uuid4())
 
-        # Run workflow in background task
         async def _run():
             await workflow_service.run_workflow(
                 project_id=req.project_id,
@@ -160,7 +208,6 @@ async def start_workflow(req: StartWorkflowRequest):
             )
 
         asyncio.create_task(_run())
-
         return {"success": True, "workflow_id": workflow_id, "message": "Workflow started."}
     except HTTPException:
         raise
@@ -177,7 +224,7 @@ def get_workflow_status(workflow_id: str):
     return state.model_dump()
 
 
-# ── WebSocket: streaming workflow ─────────────────────────────────────────────
+# -- WebSocket: streaming workflow ---------------------------------------------
 
 @router.websocket("/ws/workflow")
 async def ws_workflow(websocket: WebSocket):
@@ -188,7 +235,6 @@ async def ws_workflow(websocket: WebSocket):
     """
     await websocket.accept()
     try:
-        # Receive configuration
         raw = await websocket.receive_text()
         req_data = json.loads(raw)
 
@@ -209,7 +255,6 @@ async def ws_workflow(websocket: WebSocket):
             except Exception:
                 pass
 
-        # Run the full workflow
         final_state = await workflow_service.run_workflow(
             project_id=project_id,
             user_request=user_request,
@@ -217,7 +262,6 @@ async def ws_workflow(websocket: WebSocket):
             on_update=send_update,
         )
 
-        # Send final state
         await websocket.send_text(json.dumps({
             "type": "final_state",
             "workflow_id": final_state.id,
@@ -240,7 +284,7 @@ async def ws_workflow(websocket: WebSocket):
             pass
 
 
-# ── DaVinci Resolve ───────────────────────────────────────────────────────────
+# -- DaVinci Resolve -----------------------------------------------------------
 
 @router.get("/davinci/capabilities")
 def get_davinci_capabilities():

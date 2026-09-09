@@ -145,7 +145,7 @@ export default function WorkspacePage() {
         setWorkflow((prev) => ({ ...prev, running: false }));
       },
       () => {
-        // WebSocket error — fall back to REST
+        // WebSocket error - fall back to REST
         setWorkflow((prev) => ({
           ...prev,
           running: false,

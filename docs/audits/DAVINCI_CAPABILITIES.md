@@ -17,7 +17,7 @@ Blackmagic Design provides a Python scripting API (`fusionscript.dll` / `fusions
   - External applications (like the OVIO FastAPI backend) can directly instantiate the `Resolve` object from outside the application process.
 
 - **DaVinci Resolve Free Edition**:
-  - Restricts external IPC calls (`bmd.scriptapp("Resolve")` returns `None` after a 5–7 second timeout).
+  - Restricts external IPC calls (`bmd.scriptapp("Resolve")` returns `None` after a 5-7 second timeout).
   - **Internal Scripting is fully supported**: Scripts executed *from within* DaVinci Resolve (via `Workspace > Scripts > Utility`) run in the local Resolve process and have 100% unrestricted access to the `Resolve` object and all API methods.
 
 ---

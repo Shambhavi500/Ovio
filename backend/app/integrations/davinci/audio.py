@@ -1,4 +1,4 @@
-"""DaVinci Resolve — Audio operations."""
+"""DaVinci Resolve - Audio operations."""
 
 
 def normalize_audio(resolve, target_level_db: float = -14.0, **kwargs) -> dict:
@@ -23,7 +23,7 @@ def normalize_audio(resolve, target_level_db: float = -14.0, **kwargs) -> dict:
             for item_id, item in items.items():
                 # Set volume to approach target level
                 # Resolve uses volume in dB; 0.0 = unity gain
-                # This is an approximation — true normalization requires analysis
+                # This is an approximation - true normalization requires analysis
                 item.SetVolume(target_level_db + 14.0)  # Offset from -14 LUFS
                 normalized += 1
         except Exception:

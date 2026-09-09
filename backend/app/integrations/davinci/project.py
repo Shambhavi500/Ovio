@@ -1,4 +1,4 @@
-"""DaVinci Resolve — Project operations."""
+"""DaVinci Resolve - Project operations."""
 
 
 def create_project(resolve, name: str, **kwargs) -> dict:

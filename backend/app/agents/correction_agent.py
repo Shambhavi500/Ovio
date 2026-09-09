@@ -38,7 +38,7 @@ Important rules:
 
 class CorrectionAgent:
     """
-    Agent 8 — Correction Agent.
+    Agent 8: Correction Agent.
     Diagnoses failures and produces a corrected edit plan.
     """
 

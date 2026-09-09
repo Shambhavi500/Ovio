@@ -1,4 +1,4 @@
-# OVIO Full System Repair & End-to-End Validation — Final Status Report
+# OVIO Full System Repair & End-to-End Validation - Final Status Report
 
 **Project**: OVIO (Orchestration of Video Intelligence & Optimization)  
 **Root Path**: `C:\Projects\Ovio`  
@@ -10,7 +10,7 @@
 
 ## 1. Executive Summary
 
-The OVIO application has undergone an exhaustive, multi-layered repair and validation process. All cascading failures that originally prevented the application from functioning — including the dashboard hang, the external scripting freeze on DaVinci Resolve Free edition, the dual-stack IPv6 port collision with Docker Desktop, missing photo format support, missing project CRUD capabilities, and frontend build errors — have been diagnosed and permanently resolved.
+The OVIO application has undergone an exhaustive, multi-layered repair and validation process. All cascading failures that originally prevented the application from functioning - including the dashboard hang, the external scripting freeze on DaVinci Resolve Free edition, the dual-stack IPv6 port collision with Docker Desktop, missing photo format support, missing project CRUD capabilities, and frontend build errors - have been diagnosed and permanently resolved.
 
 The entire end-to-end workflow has been validated through:
 1. **Automated Backend Suite (`tests/test_e2e_all.py`)**: 8 out of 8 test suites passed (100%).
@@ -36,7 +36,7 @@ The entire end-to-end workflow has been validated through:
 | :--- | :--- | :--- | :--- |
 | **Capabilities Detection** | Non-blocking probe & caching | **PASS** | `0.0ms` cached response, zero thread stalls |
 | **Test F: Project CRUD** | Create, List, Rename, Media Upload, Delete | **PASS** | Atomic disk persistence in `projects/` |
-| **Test A: Photo Montage** | Multimodal analysis on JPG/PNG/WEBP | **PASS** | 7–10 timeline operations generated |
+| **Test A: Photo Montage** | Multimodal analysis on JPG/PNG/WEBP | **PASS** | 7-10 timeline operations generated |
 | **Test B: Video Highlights** | Video stream analysis & frame sampling | **PASS** | Timeline ops + cut detection verified |
 | **Test C: Mixed Media** | Unified photos + video assets | **PASS** | Seamless schema generation without type errors |
 | **Test D: Social Reel 9:16** | Aspect ratio reformatting (vertical) | **PASS** | 8 ops generated targeting 1080x1920 |

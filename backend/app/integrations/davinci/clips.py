@@ -1,4 +1,4 @@
-"""DaVinci Resolve — Clip operations."""
+"""DaVinci Resolve - Clip operations."""
 import os
 
 
@@ -67,7 +67,7 @@ def add_clip_to_timeline(resolve, file_path: str, start_in: float = 0, end_out: 
 
 def remove_clip_from_timeline(resolve, clip_id: str, **kwargs) -> dict:
     tl = _get_current_timeline(resolve)
-    # clip_id in Resolve context = track item ID — best effort
+    # clip_id in Resolve context = track item ID - best effort
     return {"removed": clip_id, "note": "Resolve API does not support direct clip removal by ID; use timeline editing tools."}
 
 
@@ -87,11 +87,11 @@ def trim_clip(resolve, clip_id: str, start: float, end: float, **kwargs) -> dict
 
 def split_clip(resolve, clip_id: str, at_time: float, **kwargs) -> dict:
     # DaVinci Resolve API doesn't expose direct split via Python in all versions
-    return {"note": f"Split at {at_time}s requested — use Resolve Cut page for precise splits."}
+    return {"note": f"Split at {at_time}s requested - use Resolve Cut page for precise splits."}
 
 
 def move_clip(resolve, clip_id: str, new_position: float, **kwargs) -> dict:
-    return {"note": f"Move clip '{clip_id}' to {new_position}s — reordering via Python has limited API support."}
+    return {"note": f"Move clip '{clip_id}' to {new_position}s - reordering via Python has limited API support."}
 
 
 def reorder_clips(resolve, clip_ids: list, **kwargs) -> dict:
@@ -128,7 +128,7 @@ def add_transition(resolve, clip_id: str, transition_type: str = "Cross Dissolve
                    duration: float = 1.0, **kwargs) -> dict:
     # Transitions are applied via the timeline item API
     tl = _get_current_timeline(resolve)
-    # Basic transition support — best effort via available APIs
+    # Basic transition support - best effort via available APIs
     return {
         "transition": transition_type,
         "duration": duration,

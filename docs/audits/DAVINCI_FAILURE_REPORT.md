@@ -1,4 +1,4 @@
-﻿# OVIO — DaVinci Resolve Integration Failure & Architecture Diagnostic Report
+﻿# OVIO - DaVinci Resolve Integration Failure & Architecture Diagnostic Report
 
 **Date**: 2026-09-09  
 **Product**: OVIO (Orchestration of Video Intelligence & Optimization)  

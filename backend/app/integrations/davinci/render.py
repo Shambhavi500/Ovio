@@ -1,4 +1,4 @@
-"""DaVinci Resolve — Render operations."""
+"""DaVinci Resolve - Render operations."""
 import os
 import time
 
@@ -17,7 +17,7 @@ POLL_INTERVAL = 5.0
 def render_video(resolve, output_path: str, preset: str = "H.264 Master", **kwargs) -> dict:
     """
     Start rendering the current timeline using the specified preset.
-    Returns immediately — use monitor_render to track progress.
+    Returns immediately - use monitor_render to track progress.
     """
     pm = resolve.GetProjectManager()
     project = pm.GetCurrentProject()
@@ -54,7 +54,7 @@ def render_video(resolve, output_path: str, preset: str = "H.264 Master", **kwar
     success = project.StartRendering()
 
     if not success:
-        raise RuntimeError("StartRendering() returned False — render job could not be started.")
+        raise RuntimeError("StartRendering() returned False - render job could not be started.")
 
     return {
         "status": "rendering_started",

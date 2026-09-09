@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+    <html>
+    <head><style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+        width: 1920px;
+        height: 1080px;
+        background: #080a0f;
+        color: #f1f5f9;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+        overflow: hidden;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+    }
+    .bg-glow {
+        position: absolute;
+        width: 800px;
+        height: 800px;
+        background: radial-gradient(circle, rgba(59, 130, 246, 0.12) 0%, rgba(0, 0, 0, 0) 70%);
+        top: -200px;
+        right: -200px;
+        pointer-events: none;
+    }
+    .bg-glow-2 {
+        position: absolute;
+        width: 700px;
+        height: 700px;
+        background: radial-gradient(circle, rgba(168, 85, 247, 0.10) 0%, rgba(0, 0, 0, 0) 70%);
+        bottom: -200px;
+        left: -200px;
+        pointer-events: none;
+    }
+    .header {
+        height: 90px;
+        padding: 0 70px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(13, 17, 23, 0.6);
+        backdrop-filter: blur(10px);
+        z-index: 10;
+    }
+    .header-logo {
+        height: 44px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+    .header-logo img {
+        height: 40px;
+    }
+    .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        border-radius: 9999px;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.04);
+    }
+    .badge-blue {
+        border-color: rgba(56, 189, 248, 0.4);
+        background: rgba(56, 189, 248, 0.1);
+        color: #38bdf8;
+    }
+    .badge-green {
+        border-color: rgba(52, 211, 153, 0.4);
+        background: rgba(52, 211, 153, 0.1);
+        color: #34d399;
+    }
+    .badge-purple {
+        border-color: rgba(192, 132, 252, 0.4);
+        background: rgba(192, 132, 252, 0.1);
+        color: #c084fc;
+    }
+    .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: currentColor;
+    }
+    .content {
+        flex: 1;
+        padding: 50px 70px;
+        display: flex;
+        flex-direction: column;
+        z-index: 5;
+    }
+    .footer {
+        height: 60px;
+        padding: 0 70px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 14px;
+        color: #64748b;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        background: rgba(13, 17, 23, 0.4);
+        z-index: 10;
+    }
+    .card {
+        background: rgba(18, 24, 38, 0.85);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 16px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        padding: 28px;
+    }
+    
+        .code-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 20px;
+        }
+        .code-card {
+            background: #0d1117;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            font-family: "Consolas", "Fira Code", monospace;
+        }
+        .code-header {
+            background: #161b22;
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #c9d1d9;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .code-body {
+            padding: 20px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #e6edf3;
+            overflow: hidden;
+        }
+        .kw { color: #ff7b72; }
+        .fn { color: #d2a8ff; }
+        .str { color: #a5d6ff; }
+        .num { color: #79c0ff; }
+        .cmt { color: #8b949e; font-style: italic; }
+    </style></head>
+    <body>
+        <div class="bg-glow"></div>
+        <div class="header">
+            <div class="header-logo"><img src="file:///D:/Projects/Ovio/logo/logo.png"></div>
+            <span class="badge badge-purple">Partner Integration: Parallel</span>
+        </div>
+        <div class="content">
+            <h2 style="font-size:36px; font-weight:700; margin-bottom: 6px;">Parallel Web Intelligence & Deterministic Edit DSL</h2>
+            <p style="font-size:18px; color:#94a3b8;">Combining real-time editorial trend intelligence with strict, validated timeline execution.</p>
+
+            <div class="code-grid">
+                <div class="code-card">
+                    <div class="code-header">
+                        <span>parallel_researcher.py (Partner Runtime Integration)</span>
+                        <span class="badge badge-purple" style="font-size:11px;">Parallel API</span>
+                    </div>
+                    <div class="code-body">
+<span class="kw">from</span> app.core.config <span class="kw">import</span> config
+<span class="kw">import</span> requests
+
+<span class="kw">class</span> <span class="fn">ParallelIntelligenceAgent</span>:
+    <span class="str">&quot;&quot;&quot;Fetches real-time viral pacing &amp; publishing standards.&quot;&quot;&quot;</span>
+    <span class="kw">def</span> <span class="fn">research_pacing</span>(self, platform=<span class="str">"reels"</span>):
+        headers = {<span class="str">"Authorization"</span>: <span class="str">f"Bearer {config.PARALLEL_API_KEY}"</span>}
+        res = requests.post(
+            <span class="str">"https://api.parallel.ai/v1/search"</span>,
+            headers=headers,
+            json={
+                <span class="str">"query"</span>: <span class="str">"social video editing trends 9:16 cuts 2026"</span>,
+                <span class="str">"parameters"</span>: {<span class="str">"cinematic_rhythm"</span>: <span class="kw">True</span>}
+            }
+        )
+        <span class="kw">return</span> res.json()  <span class="cmt"># Pacing cadence: 2.8s avg cut</span>
+                    </div>
+                </div>
+
+                <div class="code-card">
+                    <div class="code-header">
+                        <span>compiled_edit_dsl.json (Gemini Output)</span>
+                        <span class="badge badge-blue" style="font-size:11px;">Deterministic Plan</span>
+                    </div>
+                    <div class="code-body">
+{
+  <span class="str">"goal"</span>: <span class="str">"Cinematic vertical 9:16 social reel"</span>,
+  <span class="str">"operations"</span>: [
+    {<span class="str">"op"</span>: <span class="str">"configure_aspect_ratio"</span>, <span class="str">"ratio"</span>: <span class="str">"9:16"</span>},
+    {<span class="str">"op"</span>: <span class="str">"configure_resolution"</span>, <span class="str">"w"</span>: <span class="num">1080</span>, <span class="str">"h"</span>: <span class="num">1920</span>},
+    {<span class="str">"op"</span>: <span class="str">"add_clip_to_timeline"</span>, <span class="str">"start_in"</span>: <span class="num">0.0</span>, <span class="str">"end_out"</span>: <span class="num">3.2</span>},
+    {<span class="str">"op"</span>: <span class="str">"add_transition"</span>, <span class="str">"type"</span>: <span class="str">"cross_dissolve"</span>, <span class="str">"duration"</span>: <span class="num">0.5</span>},
+    {<span class="str">"op"</span>: <span class="str">"normalize_audio"</span>, <span class="str">"target_level_db"</span>: <span class="num">-14.0</span>},
+    {<span class="str">"op"</span>: <span class="str">"validate_timeline"</span>}
+  ]
+}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <span>Deterministic DSL Verification: 100% Pydantic Validated</span>
+            <span>Zero Hallucinated Tool Calls</span>
+        </div>
+    </body></html>

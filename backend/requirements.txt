@@ -1,0 +1,24 @@
+# OVIO Backend Dependencies
+# Python 3.10+ required
+
+# Web Framework and Server
+fastapi>=0.110.0
+uvicorn[standard]>=0.28.0
+python-multipart>=0.0.9
+websockets>=12.0
+
+# Data Validation and Configuration
+pydantic>=2.6.0
+python-dotenv>=1.0.0
+
+# Google Cloud and AI
+google-genai>=0.1.1
+google-cloud-aiplatform>=1.44.0
+google-cloud-storage>=2.14.0
+
+# Partner Integration and HTTP Clients
+httpx>=0.27.0
+requests>=2.31.0
+
+# Media and Image Processing
+pillow>=10.2.0

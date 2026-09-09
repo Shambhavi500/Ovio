@@ -1,4 +1,4 @@
-"""DaVinci Resolve — Media pool operations."""
+"""DaVinci Resolve - Media pool operations."""
 import os
 
 

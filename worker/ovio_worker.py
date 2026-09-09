@@ -244,7 +244,7 @@ def run_worker():
         log.info("Connected to DaVinci Resolve: %s %s", resolve.GetProductName(), resolve.GetVersionString())
     except RuntimeError as e:
         log.warning("Resolve not connected at startup: %s", e)
-        log.warning("Worker will continue — connect Resolve before executing operations.")
+        log.warning("Worker will continue - connect Resolve before executing operations.")
 
     server = HTTPServer(("127.0.0.1", PORT), WorkerHandler)
     log.info("Worker ready at http://127.0.0.1:%d", PORT)
