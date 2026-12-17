@@ -100,12 +100,12 @@ OVIO employs an 8-agent orchestration pipeline where every agent has a single, v
 
 | Agent | Name | Implementation File | Responsibility |
 | :--- | :--- | :--- | :--- |
-| **Agent 1** | Director | [`backend/app/agents/director.py`](backend/app/agents/director.py) | Interprets natural language prompt into high-level cinematic directives and narrative goals. |
+| **Agent 1** | Director | [`backend/app/services/workflow_service.py`](backend/app/services/workflow_service.py) | Interprets natural language prompt into high-level cinematic directives and narrative goals. |
 | **Agent 2** | Multimodal Analyst | [`backend/app/agents/media_analyst.py`](backend/app/agents/media_analyst.py) | Samples video frames, inspects metadata, and evaluates shot composition using Gemini vision. |
 | **Agent 4** | Parallel Researcher | [`backend/app/agents/research_agent.py`](backend/app/agents/research_agent.py) | Queries Parallel Search API / MCP for platform-accurate delivery specs, resolutions, and loudness. |
 | **Agent 3** | Edit Planner | [`backend/app/agents/planner.py`](backend/app/agents/planner.py) | Assembles raw media segments into an optimized, chronological Edit DSL plan. |
 | **Agent 5** | Plan Validator | [`backend/app/agents/validator.py`](backend/app/agents/validator.py) | Enforces non-overlapping timecodes, track boundaries, and valid export presets. |
-| **Agent 6** | Resolve Executor | [`backend/app/agents/executor.py`](backend/app/agents/executor.py) | Translates DSL operations into DaVinci Resolve scripting calls via the local worker bridge. |
+| **Agent 6** | Resolve Executor | [`backend/app/services/execution_engine.py`](backend/app/services/execution_engine.py) | Translates DSL operations into DaVinci Resolve scripting calls via the local worker bridge. |
 | **Agent 7** | QA Critic | [`backend/app/agents/qa_critic.py`](backend/app/agents/qa_critic.py) | Inspects render artifacts to ensure compliance with duration, aspect ratio, and quality. |
 | **Agent 8** | Correction Agent | [`backend/app/agents/correction_agent.py`](backend/app/agents/correction_agent.py) | Autonomous self-healing: isolates failed operations and synthesizes corrective edit plans. |
 
@@ -195,13 +195,11 @@ Ovio/
 ├── backend/                       # FastAPI Backend Engine
 │   ├── requirements.txt           # Pinned production dependency manifest
 │   └── app/
-│       ├── agents/                # 8 Autonomous AI Agents
-│       │   ├── director.py        # Agent 1: Director
+│       ├── agents/                # Analyst, planner, research, validator, QA and correction agents
 │       │   ├── media_analyst.py   # Agent 2: Multimodal Ingestion
 │       │   ├── planner.py         # Agent 3: Edit Planner
 │       │   ├── research_agent.py  # Agent 4: Parallel Research Agent
 │       │   ├── validator.py       # Agent 5: Plan Validator
-│       │   ├── executor.py        # Agent 6: Execution Engine
 │       │   ├── qa_critic.py       # Agent 7: QA Critic
 │       │   └── correction_agent.py# Agent 8: Correction Agent
 │       ├── integrations/
@@ -209,7 +207,7 @@ Ovio/
 │       │   ├── google_cloud/      # Google Cloud Agent Platform & GCS
 │       │   └── davinci/           # DaVinci Resolve worker & IPC adapter
 │       ├── core/                  # Gemini client, config, logger, schemas
-│       └── services/              # Workflow orchestration and project storage
+│       └── services/              # Director workflow, execution engine and project storage
 │
 ├── frontend/                      # Next.js 16 App Router UI
 │   ├── src/app/                   # Dashboard and workspace views
