@@ -64,13 +64,13 @@ Because DaVinci Resolve Free edition (`20.0.0.27`) blocks external socket script
 
 ## 5. Summary of Deliverables & Artifacts
 
-- **Automated Validation Suite**: [`tests/test_e2e_all.py`](file:///C:/Projects/Ovio/tests/test_e2e_all.py)
-- **Browser Automation Suite**: [`tests/test_browser_e2e.py`](file:///C:/Projects/Ovio/tests/test_browser_e2e.py)
-- **Repair Audit**: [`REPAIR_AUDIT.md`](file:///C:/Projects/Ovio/REPAIR_AUDIT.md)
-- **DaVinci Architecture Guide**: [`DAVINCI_CAPABILITIES.md`](file:///C:/Projects/Ovio/DAVINCI_CAPABILITIES.md)
-- **Live Capabilities Specification**: [`DAVINCI_CAPABILITIES.json`](file:///C:/Projects/Ovio/DAVINCI_CAPABILITIES.json)
-- **Automated Test Matrix**: [`TEST_MATRIX.md`](file:///C:/Projects/Ovio/TEST_MATRIX.md)
-- **Bug Fix Log**: [`BUG_FIX_LOG.md`](file:///C:/Projects/Ovio/BUG_FIX_LOG.md)
+- **Automated Validation Suite**: [`tests/test_e2e_all.py`](../../tests/test_e2e_all.py)
+- **Browser Automation Suite**: [`tests/test_browser_e2e.py`](../../tests/test_browser_e2e.py)
+- **Repair Audit**: [`REPAIR_AUDIT.md`](REPAIR_AUDIT.md)
+- **DaVinci Architecture Guide**: [`DAVINCI_CAPABILITIES.md`](DAVINCI_CAPABILITIES.md)
+- **Live Capabilities Specification**: [`DAVINCI_CAPABILITIES.json`](DAVINCI_CAPABILITIES.json)
+- **Automated Test Matrix**: [`TEST_MATRIX.md`](TEST_MATRIX.md)
+- **Bug Fix Log**: [`BUG_FIX_LOG.md`](BUG_FIX_LOG.md)
 - **Browser Screenshots**:
   - `tests/screenshots/01_dashboard_loaded.png`
   - `tests/screenshots/02_workspace_created.png`
